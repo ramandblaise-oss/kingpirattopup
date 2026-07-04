@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Pirat Topup - Pi Rapid, Pi Sere</title>
+    <!-- Tailwind CSS pou yon grafik pwofesyonèl -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Font Awesome pou bèl ikon jwèt ak lajan -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: radial-gradient(circle at top, #1a102f 0%, #0b0612 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .gaming-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .gaming-card:hover {
+            border-color: #ff4757;
+            box-shadow: 0 0 20px rgba(255, 71, 87, 0.2);
+            transform: translateY(-2px);
+        }
+        .active-pack {
+            border-color: #ff4757 !important;
+            background: rgba(255, 71, 87, 0.1) !important;
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.3);
+        }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen pb-12">
+
+    <!-- NAVBAR / HEADER -->
+    <header class="border-b border-gray-800 bg-black/40 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-red-600 text-white p-2 rounded-lg font-black text-xl tracking-wider shadow-lg shadow-red-600/30">
+                    <i class="fa-solid fa-skull-crossbones mr-1"></i> KP
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-wide uppercase text-white">King Pirat <span class="text-red-500">Topup</span></h1>
+                    <p class="text-xs text-gray-400">Rechaj Jwèt Rapid & Sekirize</p>
+                </div>
+            </div>
+            <div class="bg-green-500/10 text-green-400 text-xs px-3 py-1.5 rounded-full font-semibold border border-green-500/20 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Tèminal Disponib
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 mt-6">
+
+        <!-- STEP 1: CHWAZI JWÈT -->
+        <section class="mb-6">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3 flex items-center gap-2">
+                <span class="bg-red-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">1</span> 
+                Chwazi Jwèt Ou A
+            </h2>
+            <div class="grid grid-cols-3 gap-2">
+                <button onclick="selectGame('Free Fire')" id="btn-ff" class="gaming-card p-3 rounded-xl flex flex-col items-center gap-2 cursor-pointer active-pack">
+                    <i class="fa-solid fa-fire text-2xl text-orange-500"></i>
+                    <span class="text-xs font-bold">Free Fire</span>
+                </button>
+                <button onclick="selectGame('PUBG Mobile')" id="btn-pubg" class="gaming-card p-3 rounded-xl flex flex-col items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-gun text-2xl text-yellow-500"></i>
+                    <span class="text-xs font-bold">PUBG</span>
+                </button>
+                <button onclick="selectGame('Call of Duty')" id="btn-cod" class="gaming-card p-3 rounded-xl flex flex-col items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-helmet-safety text-2xl text-blue-500"></i>
+                    <span class="text-xs font-bold">COD Mobile</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 2: METE ID -->
+        <section class="mb-6">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3 flex items-center gap-2">
+                <span class="bg-red-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">2</span> 
+                Enfòmasyon Kont Jwèt la
+            </h2>
+            <div class="gaming-card p-4 rounded-2xl relative">
+                <label class="block text-xs text-gray-400 mb-1.5 font-semibold">Player ID (ID Jwèt la)</label>
+                <div class="relative">
+                    <input type="number" id="player-id" placeholder="Ex: 123456789" class="w-full bg-black/40 border border-gray-700 rounded-xl py-3 px-4 text-white placeholder-gray-600 focus:outline-none focus:border-red-500 transition-all font-mono tracking-wider">
+                    <i class="fa-solid fa-user-tag absolute right-4 top-3.5 text-gray-500"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3: KANTITE AK PRI -->
+        <section class="mb-6">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3 flex items-center gap-2">
+                <span class="bg-red-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">3</span> 
+                Chwazi Kantite & Pri
+            </h2>
+            <div class="space-y-2.5">
+                <!-- Pack 1 -->
+                <div onclick="selectPack(110, 155, this)" class="gaming-card pack-item p-4 rounded-xl flex justify-between items-center cursor-pointer active-pack">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-gem text-cyan-400 text-lg"></i>
+                        <div>
+                            <p class="font-bold text-white text-base" id="pack-name-1">110 Dyaman / Atik</p>
+                            <p class="text-xs text-gray-400">Rechaj Imedyat</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-red-400 font-black text-lg">155 HTG</span>
+                    </div>
+                </div>
+
+                <!-- Pack 2 -->
+                <div onclick="selectPack(220, 310, this)" class="gaming-card pack-item p-4 rounded-xl flex justify-between items-center cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-gem text-cyan-400 text-xl"></i>
+                        <div>
+                            <p class="font-bold text-white text-base" id="pack-name-2">220 Dyaman / Atik</p>
+                            <p class="text-xs text-gray-400">Pi popilè</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-red-400 font-black text-lg">310 HTG</span>
+                    </div>
+                </div>
+
+                <!-- Pack 3 -->
+                <div onclick="selectPack(341, 500, this)" class="gaming-card pack-item p-4 rounded-xl flex justify-between items-center cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-gem text-cyan-400 text-2xl animate-pulse"></i>
+                        <div>
+                            <p class="font-bold text-white text-base" id="pack-name-3">341 Dyaman / Atik</p>
+                            <p class="text-xs text-red-400 font-semibold">🔥 Meyè Of </p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-red-400 font-black text-lg">500 HTG</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 4: MÒD PEMAN -->
+        <section class="mb-6">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3 flex items-center gap-2">
+                <span class="bg-red-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">4</span> 
+                Mòd Peman
+            </h2>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="selectMethod('MonCash')" id="btn-moncash" class="gaming-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer active-pack">
+                    <span class="text-lg font-black text-red-500 tracking-tighter">Mon<span class="text-yellow-500">Cash</span></span>
+                </button>
+                <button onclick="selectMethod('NatCash')" id="btn-natcash" class="gaming-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer">
+                    <span class="text-lg font-black text-red-600 tracking-tighter">Nat<span class="text-blue-500">Cash</span></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- BOUTON FINAL -->
+        <button onclick="sendOrder()" class="w-full bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-bold py-4 rounded-xl shadow-lg shadow-red-600/20 active:scale-98 transition-all flex items-center justify-center gap-2 text-base cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-xl"></i> Konfime sou WhatsApp
+        </button>
+
+        <p class="text-center text-[10px] text-gray-600 mt-4 font-medium">© 2026 King Pirat Topup. Tout dwa rezève.</p>
+
+    </main>
+
+    <!-- SISTÈM DINAMIK (JAVASCRIPT) -->
+    <script>
+        // Mete nimewo WhatsApp ou la a (san espas, san siy +)
+        const NIMEWO_WHATSAPP = "50930000000"; // CHANJE SA AK NIMEWO PAW LA!
+
+        let jwetChwazi = "Free Fire";
+        let kantiteChwazi = 110;
+        let priChwazi = 155;
+        let metodChwazi = "MonCash";
+
+        function selectGame(game) {
+            jwetChwazi = game;
+            document.getElementById('btn-ff').classList.remove('active-pack');
+            document.getElementById('btn-pubg').classList.remove('active-pack');
+            document.getElementById('btn-cod').classList.remove('active-pack');
+
+            // Mizajou non pakèt yo selon jwèt la
+            let inite = "Dyaman";
+            if(game === "PUBG") { inite = "UC"; document.getElementById('btn-pubg').classList.add('active-pack'); }
+            else if(game === "Call of Duty") { inite = "CP"; document.getElementById('btn-cod').classList.add('active-pack'); }
+            else { document.getElementById('btn-ff').classList.add('active-pack'); }
+
+            document.getElementById('pack-name-1').innerText = `110 ${inite}`;
+            document.getElementById('pack-name-2').innerText = `220 ${inite}`;
+            document.getElementById('pack-name-3').innerText = `341 ${inite}`;
+        }
+
+        function selectPack(kantite, pri, element) {
+            kantiteChwazi = kantite;
+            priChwazi = pri;
+            let items = document.querySelectorAll('.pack-item');
+            items.forEach(item => item.classList.remove('active-pack'));
+            element.classList.add('active-pack');
+        }
+
+        function selectMethod(method) {
+            metodChwazi = method;
+            document.getElementById('btn-moncash').classList.remove('active-pack');
+            document.getElementById('btn-natcash').classList.remove('active-pack');
+            
+            if(method === 'MonCash') document.getElementById('btn-moncash').classList.add('active-pack');
+            else document.getElementById('btn-natcash').classList.add('active-pack');
+        }
+
+        function sendOrder() {
+            let playerID = document.getElementById('player-id').value;
+            
+            if(!playerID || playerID.trim() === "") {
+                alert("Tanpri antre ID jwèt ou an anvan ou klike!");
+                return;
+            }
+
+            let initeJwèt = (jwetChwazi === "Free Fire") ? "Dyaman" : (jwetChwazi === "PUBG Mobile" ? "UC" : "CP");
+
+            // Mesaj ki pral pati sou WhatsApp ou an
+            let mesaj = `👑 *NEW ORDER - KING PIRAT TOPUP* 👑\n\n` +
+                        `🎮 *Jwèt:* ${jwetChwazi}\n` +
+                        `🆔 *Player ID:* ${playerID}\n` +
+                        `💎 *Kantite:* ${kantiteChwazi} ${initeJwèt}\n` +
+                        `💰 *Pri:* ${priChwazi} Gourdes\n` +
+                        `💳 *Mòd Peman:* ${metodChwazi}\n\n` +
+                        `⚡ _Tanpri ban m tèminal la pou m fè transfè a!_`;
+
+            let url = `https://api.whatsapp.com/send?phone=${NIMEWO_WHATSAPP}&text=${encodeURIComponent(mesaj)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
